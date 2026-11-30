@@ -5,6 +5,7 @@ import { GyroscopePlugin } from '@photo-sphere-viewer/gyroscope-plugin';
 import '@photo-sphere-viewer/core/index.css';
 import './style.css';
 
+// Create panorama viewer
 const viewer = new Viewer({
   container: document.querySelector('#viewer'),
 
@@ -24,23 +25,41 @@ const viewer = new Viewer({
 
 const gyroscope = viewer.getPlugin(GyroscopePlugin);
 
-async function enableGyroscope() {
+// Enter experience button
+const enterButton = document.querySelector('#enter-button');
+const welcomeScreen = document.querySelector('#welcome-screen');
+
+enterButton.addEventListener('click', async () => {
+  enterButton.disabled = true;
+  enterButton.textContent = 'LOADING EXPERIENCE...';
+
   try {
-    if (!(await gyroscope.isSupported())) {
-      console.info('Gyroscope is not supported on this device.');
-      return;
+    // Request iPhone motion permission if required
+    if (
+      typeof DeviceOrientationEvent !== 'undefined' &&
+      typeof DeviceOrientationEvent.requestPermission === 'function'
+    ) {
+      const permission =
+        await DeviceOrientationEvent.requestPermission();
+
+      if (permission !== 'granted') {
+        throw new Error('Motion permission was not granted.');
+      }
     }
 
-    await gyroscope.start();
+    // Start gyroscope
+    if (await gyroscope.isSupported()) {
+      await gyroscope.start();
+    }
 
-    console.info('Gyroscope enabled!');
   } catch (error) {
     console.info(
-      'Gyroscope requires user permission. Tap the gyroscope button to enable it.',
-      error,
+      'Gyroscope unavailable. Visitors can still explore using touch or mouse.',
+      error
     );
   }
-}
 
-// Attempt automatic activation
-enableGyroscope();
+  // Enter panorama even if gyroscope is unavailable
+  welcomeScreen.classList.add('hidden');
+  document.body.classList.add('experience-started');
+});
