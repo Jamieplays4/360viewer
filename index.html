@@ -11,35 +11,49 @@
   <body>
     <main id="viewer" aria-label="360 degree panorama"></main>
 
-    <!-- WELCOME SCREEN -->
+    
+    <!-- CCTV ACCESS SCREEN -->
     <div id="welcome-screen">
-      <div class="welcome-content">
 
-        <p class="welcome-eyebrow">
-          BUGIS STREET · SINGAPORE
-        </p>
+      <div class="cctv-terminal">
 
-        <h1>
-          EXPLORE<br />
-          <em>THE STREETS.</em>
-        </h1>
+        <div class="terminal-top">
+          <span>B18 // SECURITY SYSTEM</span>
+          <span class="live-indicator">● SYSTEM ONLINE</span>
+        </div>
 
-        <p class="welcome-description">
-          Step inside a 360° experience.
-          Move your phone to look around
-          or explore using your fingers.
-        </p>
+        <div class="terminal-divider"></div>
+
+        <div class="camera-label">
+          SURVEILLANCE NETWORK / CAM 018
+        </div>
+
+        <div class="main-title">
+          <p>RESTRICTED ACCESS</p>
+          <h1>HACKING<br /><span>B18 CCTV</span></h1>
+        </div>
+
+        <div class="terminal-info">
+          <p>LOCATION: BUGIS STREET, SINGAPORE</p>
+          <p>FEED STATUS: <span>ENCRYPTED</span></p>
+          <p>ACCESS LEVEL: UNAUTHORISED</p>
+        </div>
 
         <button id="enter-button">
-          ENTER EXPERIENCE →
+          [ ACCESS FOOTAGE ]
         </button>
 
-        <p class="welcome-footer">
-          BEST EXPERIENCED ON MOBILE
-        </p>
+        <div class="terminal-bottom">
+          <span>SECURITY ARCHIVE / 001</span>
+          <span>AWAITING INPUT_</span>
+        </div>
 
       </div>
+
+      <div class="scanlines"></div>
+
     </div>
+
 
     <script type="module" src="/src/main.js"></script>
   </body>

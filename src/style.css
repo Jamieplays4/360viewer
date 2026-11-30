@@ -22,25 +22,8 @@ body {
 }
 
 
-/* FULL SCREEN PANORAMA */
 
-html,
-body {
-  margin: 0;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  background: #090c13;
-}
-
-#viewer {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-/* WELCOME SCREEN */
+/* CCTV HACKING TERMINAL */
 
 #welcome-screen {
   position: fixed;
@@ -51,21 +34,16 @@ body {
   align-items: center;
   justify-content: center;
 
-  padding: 30px;
+  padding: 25px;
+  overflow: hidden;
 
-  background:
-    radial-gradient(
-      circle at 50% 35%,
-      rgba(58, 117, 216, 0.16),
-      transparent 55%
-    ),
-    #090c13;
+  background: #030604;
+  color: #8cff9b;
 
-  color: #e9edf5;
+  font-family: 'Courier New', monospace;
 
-  transition:
-    opacity 0.8s ease,
-    visibility 0.8s ease;
+  transition: opacity 0.7s ease,
+              visibility 0.7s ease;
 }
 
 #welcome-screen.hidden {
@@ -74,64 +52,123 @@ body {
   pointer-events: none;
 }
 
-.welcome-content {
+.cctv-terminal {
+  position: relative;
+  z-index: 2;
+
   width: 100%;
-  max-width: 650px;
-  text-align: center;
+  max-width: 620px;
+  padding: 25px;
+
+  border: 1px solid rgba(100, 255, 130, 0.3);
+
+  background: rgba(4, 12, 6, 0.94);
+
+  box-shadow:
+    0 0 40px rgba(0, 255, 70, 0.06),
+    inset 0 0 40px rgba(0, 255, 70, 0.025);
 }
 
-.welcome-eyebrow {
-  color: #59729d;
-  font-family: monospace;
-  font-size: 11px;
-  letter-spacing: 0.2em;
-  margin-bottom: 35px;
+.terminal-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: #568f60;
 }
 
-.welcome-content h1 {
-  font-family: Georgia, serif;
-  font-size: clamp(48px, 11vw, 100px);
-  font-weight: 400;
+.live-indicator {
+  color: #7dff8b;
+  animation: blink 1.2s infinite;
+}
+
+.terminal-divider {
+  height: 1px;
+  margin: 20px 0;
+
+  background: rgba(100, 255, 130, 0.25);
+}
+
+.camera-label {
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: #568f60;
+}
+
+.main-title {
+  margin: 65px 0 55px;
+}
+
+.main-title > p {
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  color: #ff5555;
+}
+
+.main-title h1 {
+  margin: 20px 0 0;
+
+  font-size: clamp(42px, 10vw, 82px);
   line-height: 0.95;
   letter-spacing: -0.06em;
-  margin: 0;
-}
 
-.welcome-content h1 em {
-  color: #59729d;
   font-weight: 400;
+  color: #c4ffca;
+
+  text-shadow:
+    0 0 10px rgba(100, 255, 130, 0.4),
+    0 0 30px rgba(100, 255, 130, 0.12);
 }
 
-.welcome-description {
-  max-width: 340px;
-  margin: 35px auto;
+.main-title h1 span {
+  color: #70ed83;
+}
 
-  color: #8994a8;
-  font-family: Arial, sans-serif;
-  font-size: 13px;
-  font-weight: 300;
-  line-height: 1.9;
+.terminal-info {
+  padding: 18px 0;
+  border-top: 1px solid rgba(100, 255, 130, 0.2);
+  border-bottom: 1px solid rgba(100, 255, 130, 0.2);
+}
+
+.terminal-info p {
+  margin: 9px 0;
+
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: #568f60;
+}
+
+.terminal-info span {
+  color: #ff5555;
 }
 
 #enter-button {
-  padding: 17px 30px;
+  width: 100%;
+  margin-top: 35px;
+  padding: 19px;
 
-  background: transparent;
-  border: 1px solid rgba(89, 114, 157, 0.7);
+  border: 1px solid #70ed83;
+  background: rgba(70, 255, 100, 0.06);
 
-  color: #e9edf5;
-  font-family: monospace;
-  font-size: 11px;
-  letter-spacing: 0.15em;
+  color: #aaffb3;
+
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  letter-spacing: 0.18em;
 
   cursor: pointer;
-  transition: all 0.3s ease;
+
+  transition: all 0.25s ease;
 }
 
 #enter-button:hover {
-  background: #59729d;
-  border-color: #59729d;
-  color: white;
+  background: #70ed83;
+  color: #030604;
+
+  box-shadow:
+    0 0 20px rgba(100, 255, 130, 0.3);
 }
 
 #enter-button:disabled {
@@ -139,22 +176,53 @@ body {
   cursor: wait;
 }
 
-.welcome-footer {
-  margin-top: 55px;
-  color: #4e5c72;
-  font-family: monospace;
-  font-size: 9px;
-  letter-spacing: 0.15em;
+.terminal-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+
+  margin-top: 35px;
+
+  font-size: 8px;
+  letter-spacing: 0.1em;
+  color: #416b49;
 }
 
-/* MOBILE */
+.scanlines {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
 
-@media (max-width: 600px) {
-  .welcome-content h1 {
-    font-size: 16vw;
+  pointer-events: none;
+
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 3px,
+    rgba(0, 0, 0, 0.25) 4px
+  );
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.2;
+  }
+}
+
+@media (max-width: 500px) {
+  .cctv-terminal {
+    padding: 19px;
   }
 
-  .welcome-description {
-    font-size: 12px;
+  .main-title {
+    margin: 55px 0 45px;
+  }
+
+  .terminal-top {
+    font-size: 8px;
+  }
+
+  .terminal-bottom {
+    font-size: 7px;
   }
 }
