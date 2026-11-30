@@ -1,3 +1,4 @@
+
 import { Viewer } from '@photo-sphere-viewer/core';
 import { GyroscopePlugin } from '@photo-sphere-viewer/gyroscope-plugin';
 
@@ -25,15 +26,21 @@ const gyroscope = viewer.getPlugin(GyroscopePlugin);
 
 async function enableGyroscope() {
   try {
-    if (await gyroscope.isSupported()) {
-      await gyroscope.start();
+    if (!(await gyroscope.isSupported())) {
+      console.info('Gyroscope is not supported on this device.');
+      return;
     }
+
+    await gyroscope.start();
+
+    console.info('Gyroscope enabled!');
   } catch (error) {
     console.info(
-      'Gyroscope could not start automatically. Tap the gyroscope button to enable it.',
+      'Gyroscope requires user permission. Tap the gyroscope button to enable it.',
       error,
     );
   }
 }
 
+// Attempt automatic activation
 enableGyroscope();
