@@ -9,7 +9,7 @@ import './style.css';
 const viewer = new Viewer({
   container: document.querySelector('#viewer'),
 
-  panorama: `${import.meta.env.BASE_URL}Bugis Street Taxi Hub Panorama.png`,
+  panorama: `${import.meta.env.BASE_URL}IMG_2619.JPG`,
 
   navbar: ['gyroscope'],
 
